@@ -40,7 +40,7 @@ function Intro() {
         <Trans
           i18nKey="intro.osm"
           components={{
-            o: <a href="https://www.openstreetmap.org" />,
+            o: <a href="https://www.openstreetmap.org/about" />,
             e: <a href="https://www.openstreetmap.org/edit#editor=id&presets=amenity/public_bookcase,amenity/give_box,amenity/library" />,
           }}
         ></Trans>
