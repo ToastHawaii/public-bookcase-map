@@ -16,7 +16,7 @@
 // along with osm-app-component.  If not, see <http://www.gnu.org/licenses/>.
 
 import * as L from "leaflet";
-import * as opening_hours from "opening_hours";
+import opening_hours from "opening_hours";
 import { Solver } from "./coloriz/Solver";
 import { Color, hexToRgb } from "./coloriz/Color";
 import { setQueryParams, getQueryParams } from "./utilities/url";
@@ -101,7 +101,7 @@ export function partAreaVisible(map: Map) {
   const hiddens = getHtmlElements(`.part-area-hidden`);
   if (visibles.length === hiddens.length) {
     getHtmlElements(".external-label").forEach(
-      (l) => (l.style.display = "none")
+      (l) => (l.style.display = "none"),
     );
   } else {
     getHtmlElements(".external-label").forEach((l) => (l.style.display = ""));
@@ -125,7 +125,7 @@ export async function initMap(
   map: L.Map,
   t: TFunction<"translation", undefined>,
   minZoom = 14,
-  offers: string[] = []
+  offers: string[] = [],
 ) {
   const shareButton = getHtmlElement(".share");
   shareButton.addEventListener("click", (e) => {
@@ -140,14 +140,14 @@ export async function initMap(
           : ``
       }b=${toString(bbox.getSouth(), 4)},${toString(
         bbox.getWest(),
-        4
+        4,
       )},${toString(bbox.getNorth(), 4)},${toString(bbox.getEast(), 4)}${
         info ? `&info=${info}` : ``
       }`,
       shareButton,
       t("linkCopied"),
       t("title"),
-      t("description")
+      t("description"),
     );
   });
 
@@ -200,7 +200,7 @@ export async function initMap(
       currentAccuracy = L.circle(e.latlng, radius).addTo(map);
 
       map.locate({ watch: true, setView: false });
-    }
+    },
   );
 
   function hashchange() {
@@ -273,7 +273,7 @@ export async function initMap(
 
       iconColors += `.${f.value}-icon{${result.filter.replace(
         /filter:/gi,
-        "filter: brightness(0%)"
+        "filter: brightness(0%)",
       )}}`;
     }
   }
@@ -312,18 +312,18 @@ export function overpassSubs(query: string) {
   return query
     .replace(
       /&part/g,
-      `["access"!~"^(private|no|customers|customer|permit)$"]["fee"!="yes"]`
+      `["access"!~"^(private|no|customers|customer|permit)$"]["fee"!="yes"]`,
     )
     .replace(/&access/g, `["access"!~"^(private|no)$"]`)
     .replace(
       /&free/g,
-      `[~"fee(:conditional){0,1}"~"no|donation|interval|free|none|(PH|SH|\((:{0,1}dusk|sun|dawn)[^)]*(:{0,1}-|\\+)[^)]*\)|(:{0,1}dusk|sun|dawn).*hours|(:{0,1}dusk|sun|dawn|\d{1,2}[.:]\d{2})\+|\d\s*-\s*(mo|tu|we|th|fr|sa|su)\\b|-\s*\d{1,2}[:.]\d{2}\s*\+{0,1}|[^0-9a-z .{0,1}]\s*-{0,1}\s*\d{0,2}:\d{2}\s*[^+]{0,1}|\d{1,2}:\d{2}\s*-{0,1}\s*\d{0,2}:\d{2}\s*\\+{0,1}|^(:{0,1}(:{0,1}[0-1][0-9]|2[0-4])(:{0,1}[1-5][0-9]|0[0-9])\s*-\s*){2}$)"]`
+      `[~"fee(:conditional){0,1}"~"no|donation|interval|free|none|(PH|SH|\((:{0,1}dusk|sun|dawn)[^)]*(:{0,1}-|\\+)[^)]*\)|(:{0,1}dusk|sun|dawn).*hours|(:{0,1}dusk|sun|dawn|\d{1,2}[.:]\d{2})\+|\d\s*-\s*(mo|tu|we|th|fr|sa|su)\\b|-\s*\d{1,2}[:.]\d{2}\s*\+{0,1}|[^0-9a-z .{0,1}]\s*-{0,1}\s*\d{0,2}:\d{2}\s*[^+]{0,1}|\d{1,2}:\d{2}\s*-{0,1}\s*\d{0,2}:\d{2}\s*\\+{0,1}|^(:{0,1}(:{0,1}[0-1][0-9]|2[0-4])(:{0,1}[1-5][0-9]|0[0-9])\s*-\s*){2}$)"]`,
     );
 }
 
 export function parseOpeningHours(
   openingHours: string | undefined,
-  localCode: string
+  localCode: string,
 ) {
   if (!openingHours) return undefined;
 
@@ -343,7 +343,7 @@ function offersToShort(
     id: number;
     group: string;
     value: string;
-  }[]
+  }[],
 ) {
   const max = Math.max(...filters.map((f) => f.id));
 
@@ -367,7 +367,7 @@ export function offersfromShort(
     id: number;
     group: string;
     value: string;
-  }[]
+  }[],
 ) {
   const v = new BigNumber(value, 36).toString(2);
 

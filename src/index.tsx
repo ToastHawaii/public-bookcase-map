@@ -41,7 +41,7 @@ function Intro() {
           i18nKey="intro.osm"
           components={{
             o: <a href="https://www.openstreetmap.org" />,
-            e: <a href="#" className="edit" />,
+            e: <a href="https://www.openstreetmap.org/edit#editor=id&presets=amenity/public_bookcase,amenity/give_box,amenity/library" />,
           }}
         ></Trans>
       </p>
@@ -118,7 +118,7 @@ function Intro() {
           </a>
         </li>
         <li>
-          <a href="https://osm-apps.zottelig.ch/">{t("intro.moreApps")}</a>
+          <a href="https://osm-apps.org/">{t("intro.moreApps")}</a>
         </li>
         <li>
           <a href="https://wiki.openstreetmap.org/wiki/User:ToastHawaii">
